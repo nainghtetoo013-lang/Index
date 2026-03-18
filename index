@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sana ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: url("sana.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* COVER */
+#cover {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("sana.jpg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10;
+    text-align: center;
+}
+
+#cover::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+#cover h1, #openBtn {
+    position: relative;
+    z-index: 1;
+}
+
+#openBtn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4e50;
+    font-size: 16px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* MAIN */
+#main {
+    display: none;
+    text-align: center;
+    min-height: 100vh;
+    color: white;
+    padding: 20px;
+}
+
+/* LETTER */
+.letter {
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: 20px auto;
+    backdrop-filter: blur(12px);
+    line-height: 1.6;
+}
+
+/* IMAGE */
+.gallery img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+/* CANVAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* FADE */
+.fade-in {
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<!-- COVER -->
+<div id="cover">
+    <h1>💌 A Special Message for Sana</h1>
+    <button id="openBtn" onclick="openLetter()">Open My Heart ❤️</button>
+</div>
+<!-- MAIN -->
+<div id="main">
+    <canvas id="confetti"></canvas>
+<h1 class="fade-in">To My Love, Sana ❤️</h1>
+
+<div class="letter fade-in">
+    <p>
+        My dearest Sana,<br><br>
+
+        Every moment with you feels like magic.  
+        Your smile makes my world brighter and my heart warmer 💕<br><br>
+
+        You are my happiness, my peace, and my everything.  
+        I’m so lucky to have you in my life.<br><br>
+
+        No matter what happens, I promise to always love you endlessly ❤️<br><br>
+
+        Forever yours,<br>
+        ❤️
+    </p>
+</div>
+
+<div class="gallery fade-in">
+    <img src="sana.jpg" alt="Sana">
+</div>
+</div>
+<!-- MUSIC -->
+<audio id="music">
+    <source src="to-the-bone.mp3" type="audio/mpeg">
+</audio>
+<script>
+// OPEN LETTER WITH HEART BURST
+function openLetter() {
+    const cover = document.getElementById("cover");
+    const main = document.getElementById("main");
+    const btn = document.getElementById("openBtn");
+
+    // HEART BURST
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = btn.getBoundingClientRect().left + "px";
+        heart.style.top = btn.getBoundingClientRect().top + "px";
+        heart.style.fontSize = "20px";
+        heart.style.pointerEvents = "none";
+
+        document.body.appendChild(heart);
+
+        let x = (Math.random() - 0.5) * 300;
+        let y = (Math.random() - 0.5) * 300;
+
+        heart.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+        ], {
+            duration: 1000,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+
+    // TRANSITION
+    cover.style.transition = "all 1s ease";
+    cover.style.opacity = "0";
+    cover.style.transform = "scale(1.2)";
+
+    setTimeout(() => {
+        cover.style.display = "none";
+        main.style.display = "block";
+        main.classList.add("fade-in");
+
+        startConfetti();
+        document.getElementById("music").play();
+    }, 1000);
+}
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function createConfetti() {
+    return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 5 + 2,
+        speed: Math.random() * 3 + 2,
+        color: `hsl(${Math.random() * 360}, 100%, 70%)`
+    };
+}
+
+function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+        confetti.push(createConfetti());
+    }
+}
+
+function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    confetti.forEach((c, i) => {
+        c.y += c.speed;
+        if (c.y > canvas.height) confetti[i] = createConfetti();
+
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.size, c.size);
+    });
+
+    requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
+:::
